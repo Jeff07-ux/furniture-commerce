@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | arz&amp;dar</title>
+  <meta name="description" content="Homes, riads and showrooms furnished by the arz&amp;dar workshop in Marrakech." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/tw.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.css" />
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body class="bg-paper text-ink antialiased" data-page="portfolio">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-20 focus:z-50 focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-paper">Skip to content</a>
+  <div data-nav></div>
+
+  <main id="main">
+
+    <section class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 pb-12 pt-36 lg:pb-16 lg:pt-44">
+      <div data-reveal>
+        <h1 data-split class="page-title"><span class="text-sage">Rooms</span><br />we furnished</h1>
+        <p class="mt-7 max-w-[560px] text-[17px] leading-relaxed text-ink/75">Apartments, riads and our own showroom, with the pieces we built for them.</p>
+        
+        <div class="mt-10 flex flex-wrap gap-2" role="group" aria-label="Filter by room">
+          <button type="button" class="chip" data-room="all" aria-pressed="true">All rooms</button><button type="button" class="chip" data-room="living" aria-pressed="false">Living</button><button type="button" class="chip" data-room="bedroom" aria-pressed="false">Bedroom</button><button type="button" class="chip" data-room="showroom" aria-pressed="false">Showroom</button>
+        </div>
+      </div>
+    </section>
+    <section class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 pb-24 lg:pb-32">
+      <div class="grid gap-x-6 gap-y-16 md:grid-cols-2">
+        <figure data-kind="living" class="md:col-span-2">
+          <div data-clip data-plx="28" class="overflow-hidden rounded-[22px]"><img src="assets/img/living.jpg" alt="Living room with sage plaster walls, a cedar lounge chair, a round side table, a woven bench and a rocking chair on a Berber rug" loading="lazy" class="aspect-[16/8] w-full object-cover" /></div>
+          <figcaption class="mt-5 flex flex-wrap items-baseline justify-between gap-3">
+            <div><p class="text-[22px] font-medium tracking-[-0.02em]">Gueliz apartment</p><p class="mt-1 text-[14px] text-mute">Marrakech</p></div>
+            <p class="text-[14px] text-mute"><a class="ulink text-ink" href="product.html?p=atlas">Atlas Lounge</a>, <a class="ulink text-ink" href="product.html?p=agafay">Agafay Rocker</a></p>
+          </figcaption>
+        </figure>
+        <figure data-kind="bedroom" class="">
+          <div data-clip  class="overflow-hidden rounded-[22px]"><img src="assets/img/about-room.jpg" alt="Bedroom with an arched window, a low cedar bed in white linen and a woven cedar armchair" loading="lazy" class="aspect-[4/4.6] w-full object-cover" /></div>
+          <figcaption class="mt-5 flex flex-wrap items-baseline justify-between gap-3">
+            <div><p class="text-[22px] font-medium tracking-[-0.02em]">Riad bedroom</p><p class="mt-1 text-[14px] text-mute">Marrakech medina</p></div>
+            <p class="text-[14px] text-mute"><a class="ulink text-ink" href="product.html?p=tizi">Tizi Chair</a></p>
+          </figcaption>
+        </figure>
+        <figure data-kind="showroom" class="md:mt-24">
+          <div data-clip  class="overflow-hidden rounded-[22px]"><img src="assets/img/showroom.jpg" alt="Three cedar dining chairs with woven seats in a bright plaster room" loading="lazy" class="aspect-[4/4.6] w-full object-cover" /></div>
+          <figcaption class="mt-5 flex flex-wrap items-baseline justify-between gap-3">
+            <div><p class="text-[22px] font-medium tracking-[-0.02em]">Workshop showroom</p><p class="mt-1 text-[14px] text-mute">Sidi Ghanem, Marrakech</p></div>
+            <p class="text-[14px] text-mute"><a class="ulink text-ink" href="product.html?p=tizi">Tizi Chair</a>, <a class="ulink text-ink" href="product.html?p=souk">Souk Stool</a></p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="bg-night py-20 text-paper lg:py-28">
+      <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 grid items-center gap-10 md:grid-cols-[1.1fr_1fr] lg:gap-16">
+        <div data-clip class="overflow-hidden rounded-[22px]"><img src="assets/img/about-detail.jpg" alt="Hand-woven doum palm wrapped around a cedar seat rail" loading="lazy" class="aspect-[16/10] w-full object-cover" /></div>
+        <div data-reveal>
+          <h2 data-split class="text-[34px] font-normal leading-[1.08] tracking-[-0.03em] sm:text-[44px]"><span class="text-sage">A</span> room in mind?</h2>
+          <p class="mt-5 max-w-[440px] text-[16px] leading-relaxed text-paper/70">Every project starts with a conversation about the space. Send us a photo and we will suggest pieces or draw new ones.</p>
+          <a href="custom.html" class="btn btn-paper mt-8 !h-12 !px-8">Start an individual order <i class="ph ph-arrow-right arrow" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-footer></div>
+
+  <script src="assets/site.js"></script>
+  <script src="assets/pages.js"></script>
+  <!-- motion: GSAP (ScrollTrigger, SplitText) + Lenis. Skipped entirely under prefers-reduced-motion. -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
+  <script src="assets/motion.js" defer></script>
+</body>
+</html>

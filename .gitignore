@@ -1,0 +1,20 @@
+# raw source photos and cut-outs (the site uses the processed copies in assets/img)
+/assets/*.jpg
+/assets/*.png
+/inspo/
+
+# earlier hero experiments, no longer referenced by any page
+/assets/img/chair-hero.webp
+/assets/img/hero-bench.webp
+/assets/img/hero-bench2.webp
+/assets/img/hero-rocker.webp
+/assets/img/hero-room.jpg
+/assets/img/hero-room-chair.webp
+/assets/img/hero-shadow.webp
+/assets/img/hero-table.webp
+/assets/img/tile-custom.jpg
+/assets/img/tile-ready.jpg
+
+.DS_Store
+Thumbs.db
+.vercel

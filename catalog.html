@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catalog | arz&amp;dar</title>
+  <meta name="description" content="Every arz&amp;dar piece: lounge chairs, dining chairs, benches and stools in Atlas cedar and hand-woven doum palm." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/tw.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.css" />
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body class="bg-paper text-ink antialiased" data-page="catalog">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-20 focus:z-50 focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-paper">Skip to content</a>
+  <div data-nav></div>
+
+  <main id="main">
+
+    <section class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 pb-12 pt-36 lg:pb-16 lg:pt-44">
+      <div data-reveal>
+        <h1 data-split class="page-title"><span class="text-sage">Made by hand,</span><br />made to last</h1>
+        <p class="mt-7 max-w-[560px] text-[17px] leading-relaxed text-ink/75">Chairs, benches and rockers in Atlas cedar with hand-woven doum palm seats. Each piece is built to order in our Marrakech workshop.</p>
+        
+      </div>
+    </section>
+    <section class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 pb-24 lg:pb-32">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-ink/10 pb-5">
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter by category">
+          <button type="button" class="chip" data-cat="all" aria-pressed="false">All pieces</button>
+          <button type="button" class="chip" data-cat="lounge" aria-pressed="false">Lounge</button>
+          <button type="button" class="chip" data-cat="dining" aria-pressed="false">Dining</button>
+          <button type="button" class="chip" data-cat="benches" aria-pressed="false">Benches</button>
+          <button type="button" class="chip" data-cat="stools" aria-pressed="false">Stools</button>
+        </div>
+        <div class="flex items-center gap-4 text-[14px]">
+          <p data-count class="text-mute" aria-live="polite"></p>
+          <label class="sr-only" for="sort">Sort pieces</label>
+          <select id="sort" data-sort class="select">
+            <option value="featured">Featured</option>
+            <option value="low">Price, low to high</option>
+            <option value="high">Price, high to low</option>
+          </select>
+        </div>
+      </div>
+      <div data-grid class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+    <section class="bg-night py-20 text-paper lg:py-28">
+      <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 grid items-center gap-10 md:grid-cols-[1.1fr_1fr] lg:gap-16">
+        <div data-clip class="overflow-hidden rounded-[22px]"><img src="assets/img/sketch.jpg" alt="Hand-drawn sketches of a cedar chair on a workbench with palm cord and wood shavings" loading="lazy" class="aspect-[16/10] w-full object-cover" /></div>
+        <div data-reveal>
+          <h2 data-split class="text-[34px] font-normal leading-[1.08] tracking-[-0.03em] sm:text-[44px]"><span class="text-sage">Need</span> another size?</h2>
+          <p class="mt-5 max-w-[440px] text-[16px] leading-relaxed text-paper/70">Send us your room and your measurements. We draw the piece, you approve it, and we build it in cedar, walnut or thuya.</p>
+          <a href="custom.html" class="btn btn-paper mt-8 !h-12 !px-8">Start an individual order <i class="ph ph-arrow-right arrow" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div data-footer></div>
+
+  <script src="assets/site.js"></script>
+  <script src="assets/pages.js"></script>
+  <!-- motion: GSAP (ScrollTrigger, SplitText) + Lenis. Skipped entirely under prefers-reduced-motion. -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
+  <script src="assets/motion.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>arz&amp;dar | Furniture workshop</title>
+  <meta name="description" content="Bespoke furniture in cedar, walnut and thuya. Ready-to-buy pieces and individual orders from the arz&amp;dar workshop in Marrakech." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/tw.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.css" />
+  <link rel="stylesheet" href="assets/site.css" />
+  <link rel="preload" as="image" href="assets/img/hero-empty.jpg" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/img/hero-chair2.webp" />
+</head>
+<body class="bg-paper text-ink antialiased">
+
+  <div data-nav></div>
+
+  <!-- HERO / ROOM: name pressed into the plaster in its own tone, the front chair re-laid on top so it cuts the letters -->
+  <header data-hero data-depth-root class="hero-room relative isolate flex min-h-[100dvh] flex-col overflow-hidden bg-[#C9CDC2]">
+    <div class="room-layer" data-depth style="--d:-4;--sp:-60" aria-hidden="true"><img src="assets/img/hero-empty.jpg" alt="" fetchpriority="high" /></div>
+    <!-- the original photo with the furniture cut out: exact shadows, rug and light at rest; fades away as the furniture lifts -->
+    <div class="room-layer room-shadow" data-depth style="--d:-4;--sp:-60" aria-hidden="true"><img src="assets/img/hero-lit.jpg" alt="" /></div>
+    <h1 class="room-word pointer-events-none absolute inset-x-0 z-[1] mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
+      <span class="sr-only">arz&amp;dar, furniture workshop in Marrakech</span>
+      <span aria-hidden="true" class="block" data-depth style="--d:5"><span data-fit data-letters="2" class="wordmark plaster block">arz&amp;dar</span></span>
+    </h1>
+    <!-- furniture, each its own layer so it rises at its own speed (cut from the original room photo) -->
+    <div class="room-layer z-[2]" data-depth style="--d:-4;--sp:-120" aria-hidden="true"><img src="assets/img/hero-bench3.webp" alt="" /></div>
+    <div class="room-layer z-[2]" data-depth style="--d:-4;--sp:-140" aria-hidden="true"><img src="assets/img/hero-rocker2.webp" alt="" /></div>
+    <div class="room-layer z-[2]" data-depth style="--d:-4;--sp:-165" aria-hidden="true"><img src="assets/img/hero-table2.webp" alt="" /></div>
+    <div class="room-layer z-[2]" data-depth style="--d:-4;--sp:-215"><img src="assets/img/hero-chair2.webp" alt="Atlas Lounge: cedar armchair with a hand-woven doum palm seat, in a sage plaster living room" /></div>
+    <div class="room-scrim-top" aria-hidden="true"></div>
+    <div class="room-scrim-soft" aria-hidden="true"></div>
+    <div class="room-dim" aria-hidden="true"></div>
+    <div data-hero-copy class="relative z-[3] mx-auto mt-auto flex w-full max-w-[1440px] flex-col gap-5 px-5 pb-8 sm:px-8 md:flex-row md:items-end md:justify-between lg:px-12 lg:pb-12">
+      <p data-intro style="--t:1.1s" class="max-w-[330px] text-[15.5px] leading-relaxed text-white/90">Cedar and palm furniture, made by hand in Marrakech.</p>
+      <a data-intro style="--t:1.2s" href="#collection" class="group inline-flex items-center gap-2 text-[16px] font-medium text-white"><span class="ulink">Shop the collection</span><i class="ph ph-arrow-right transition-transform group-hover:translate-x-1" aria-hidden="true"></i></a>
+    </div>
+  </header>
+
+  <div data-rest></div>
+
+  <script src="assets/site.js"></script>
+  <!-- motion: GSAP (ScrollTrigger, SplitText) + Lenis. Skipped entirely under prefers-reduced-motion. -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
+  <script src="assets/motion.js" defer></script>
+</body>
+</html>
