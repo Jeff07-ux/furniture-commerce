@@ -89,7 +89,6 @@
   window.arzBump = () => {
     const b = bag(); if (!b) return;
     gsap.fromTo(b.querySelector('.nav-badge'), { scale: 1.7 }, { scale: 1, duration: 0.6, ease: 'elastic.out(1, 0.45)' });
-    gsap.fromTo(b.querySelector('i'), { rotate: -14 }, { rotate: 0, duration: 0.7, ease: 'elastic.out(1, 0.35)' });
   };
 
   // images and fonts change heights after load: re-measure once

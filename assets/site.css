@@ -12,7 +12,7 @@ body { font-family: Outfit, ui-sans-serif, system-ui, sans-serif; font-feature-s
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
 /* ---------- wordmark ---------- */
-.wordmark { font-weight: 500; letter-spacing: -0.065em; line-height: .8; white-space: nowrap; }
+.wordmark { font-weight: 300; letter-spacing: -0.065em; line-height: .8; white-space: nowrap; }
 .wordmark .amp { letter-spacing: -0.09em; font-weight: 600; }
 
 /* ---------- cutout furniture: grounded with a contact shadow ---------- */
@@ -87,7 +87,7 @@ body { font-family: Outfit, ui-sans-serif, system-ui, sans-serif; font-feature-s
 /* ---------- HERO / ROOM: photo, name, chair re-laid on top ---------- */
 /* both photo layers share size, fit and position so the chair layer lands exactly on the chair in the room */
 .room-layer { position: absolute; inset: -2%; z-index: 0; pointer-events: none; }
-.room-layer img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%;
+.room-layer img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 92%;
   transform: scale(1.07); transition: transform 2.6s var(--ease); }
 .is-loaded .room-layer img { transform: scale(1); }
 /* name sits on the wall; its lower part passes behind the chair back */
@@ -102,33 +102,37 @@ body { font-family: Outfit, ui-sans-serif, system-ui, sans-serif; font-feature-s
 .room-scrim-soft { position: absolute; inset-inline: 0; bottom: 0; height: 34%; z-index: 2; pointer-events: none;
   background: linear-gradient(0deg, rgba(58, 36, 20, .62) 0%, rgba(58, 36, 20, .22) 55%, rgba(58, 36, 20, 0) 100%); }
 
-/* ---------- nav: fixed capsule ----------
-   over the hero: frosted white glass, white text. past the hero: paper capsule, ink text.
-   accent = cedar (the chairs' wood) on the cart; sage on the count. */
-html { scroll-padding-top: 88px; }
-.site-nav { color: #fff; transition: color .4s var(--ease); }
-.nav-cap { isolation: isolate; }
-.nav-cap::before, .nav-cap::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; transition: opacity .4s var(--ease); }
-.nav-cap::before { background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .22);
-  -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25); }
-.nav-cap::after { background: rgba(238, 240, 234, .93); border: 1px solid rgba(94, 100, 79, .14);
-  -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 16px 36px -22px rgba(46, 51, 39, .45); opacity: 0; }
+/* ---------- nav: full-width line ----------
+   over the hero: light text on the hero's top scrim. past the hero: paper bar, ink text.
+   menu opens a night panel with large links. cedar marks the cart count. */
+html { scroll-padding-top: 92px; }
+.site-nav { color: #EEF0EA; transition: color .4s var(--ease); }
+.site-nav::before { content: ""; position: absolute; inset-inline: 0; top: 0; height: 76px; z-index: 0; opacity: 0;
+  background: rgba(238, 240, 234, .9); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(27, 28, 25, .08); transition: opacity .4s var(--ease); }
 .site-nav.is-solid { color: #1B1C19; }
-.site-nav.is-solid .nav-cap::before { opacity: 0; }
-.site-nav.is-solid .nav-cap::after { opacity: 1; }
-.nav-bag { background: #7A4B2A; color: #F6EFE6; transition: transform .3s var(--ease), background-color .3s; }
-.nav-bag:hover { background: #643C20; }
-.nav-badge { background: #EEF0EA; color: #2E3327; box-shadow: 0 0 0 2px #7A4B2A; }
-.site-nav.is-solid .nav-badge { box-shadow: 0 0 0 2px #EEF0EA; background: #878D75; color: #fff; }
-.nav-cap .ulink:hover, .nav-cap .ulink:focus-visible { opacity: 1; }
-.nav-panel { background: rgba(238, 240, 234, .96); color: #1B1C19; border: 1px solid rgba(94, 100, 79, .14);
-  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: 0 24px 50px -28px rgba(46, 51, 39, .55); }
-@media (prefers-reduced-transparency: reduce) {
-  .nav-cap::before { background: rgba(46, 51, 39, .85); backdrop-filter: none; }
-  .nav-cap::after, .nav-panel { background: #EEF0EA; backdrop-filter: none; }
-}
+.site-nav.is-solid::before { opacity: 1; }
+.site-nav.is-open { color: #EEF0EA; }
+.site-nav.is-open::before { opacity: 0; }
+.nav-rule { background: currentColor; opacity: .32; transform-origin: left; transition: transform 1.2s var(--ease); }
+.nav-logo { transition: opacity .3s; }
+.nav-logo:hover { opacity: .7; }
+.nav-badge { display: inline-grid; place-items: center; min-width: 1.3rem; height: 1.3rem; padding: 0 .35rem; border-radius: 999px;
+  font-size: 11px; font-weight: 600; background: #7A4B2A; color: #F6EFE6; }
+.nav-dot { width: 6px; height: 6px; border-radius: 999px; background: currentColor; transition: transform .45s var(--ease); }
+.nav-menu:hover .nav-dot, .nav-menu[aria-expanded="true"] .nav-dot { transform: scale(1.9); }
+.nav-panel { position: absolute; inset-inline: 0; top: 0; z-index: 0; background: #161714; color: #EEF0EA;
+  max-height: 100dvh; overflow: auto; animation: nav-drop .7s var(--ease); }
+.nav-panel li { animation: nav-item .8s var(--ease) both; animation-delay: calc(.12s + var(--i) * .06s); }
+.nav-big { display: inline-block; font-size: clamp(40px, 6.2vw, 92px); font-weight: 300; line-height: 1.08; letter-spacing: -0.045em;
+  transition: color .3s, transform .5s var(--ease); }
+.nav-big:hover, .nav-big:focus-visible { color: #878D75; transform: translateX(10px); }
+.nav-big[aria-current="page"] { color: #878D75; }
+@keyframes nav-drop { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes nav-item { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+html:not(.is-loaded) .nav-rule { transform: scaleX(0); }
+@media (prefers-reduced-motion: reduce) { .nav-panel, .nav-panel li { animation: none; } }
+@media (prefers-reduced-transparency: reduce) { .site-nav::before { background: #EEF0EA; backdrop-filter: none; } }
 
 /* ---------- motion layer (assets/motion.js, only when .has-motion) ---------- */
 html.has-motion { scroll-behavior: auto; }

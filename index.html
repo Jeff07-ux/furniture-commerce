@@ -14,8 +14,8 @@
   <script src="assets/tw.js"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.css" />
   <link rel="stylesheet" href="assets/site.css" />
-  <link rel="preload" as="image" href="assets/img/hero-empty.jpg" fetchpriority="high" />
-  <link rel="preload" as="image" href="assets/img/hero-chair2.webp" />
+  <link rel="preload" as="image" href="assets/img/tall-hero-empty.jpg" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/img/tall-hero-chair2.webp" />
 </head>
 <body class="bg-paper text-ink antialiased">
 
@@ -23,18 +23,18 @@
 
   <!-- HERO / ROOM: name pressed into the plaster in its own tone, the front chair re-laid on top so it cuts the letters -->
   <header data-hero data-depth-root class="hero-room relative isolate flex min-h-[100dvh] flex-col overflow-hidden bg-[#C9CDC2]">
-    <div class="room-layer" data-depth style="--d:-4;--sp:-60" aria-hidden="true"><img src="assets/img/hero-empty.jpg" alt="" fetchpriority="high" /></div>
+    <div class="room-layer" data-depth style="--d:-4;--sp:-60" aria-hidden="true"><img src="assets/img/tall-hero-empty.jpg" alt="" fetchpriority="high" /></div>
     <!-- the original photo with the furniture cut out: exact shadows, rug and light at rest; fades away as the furniture lifts -->
-    <div class="room-layer room-shadow" data-depth style="--d:-4;--sp:-60" aria-hidden="true"><img src="assets/img/hero-lit.jpg" alt="" /></div>
+    <div class="room-layer room-shadow" data-depth style="--d:-4;--sp:-60" aria-hidden="true"><img src="assets/img/tall-hero-lit.jpg" alt="" /></div>
     <h1 class="room-word pointer-events-none absolute inset-x-0 z-[1] mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
       <span class="sr-only">dooum, furniture workshop in Marrakech</span>
       <span aria-hidden="true" class="block" data-depth style="--d:5"><span data-fit data-letters="2" class="wordmark plaster block">dooum</span></span>
     </h1>
     <!-- furniture, each its own layer so it rises at its own speed (cut from the original room photo) -->
-    <div class="room-layer z-[2]" data-depth style="--d:-4;--sp:-120" aria-hidden="true"><img src="assets/img/hero-bench3.webp" alt="" /></div>
-    <div class="room-layer z-[2]" data-depth style="--d:-4;--sp:-140" aria-hidden="true"><img src="assets/img/hero-rocker2.webp" alt="" /></div>
-    <div class="room-layer z-[2]" data-depth style="--d:-4;--sp:-165" aria-hidden="true"><img src="assets/img/hero-table2.webp" alt="" /></div>
-    <div class="room-layer z-[2]" data-depth style="--d:-4;--sp:-215"><img src="assets/img/hero-chair2.webp" alt="Atlas Lounge: cedar armchair with a hand-woven doum palm seat, in a sage plaster living room" /></div>
+    <div class="room-layer z-[2]" data-depth style="--d:-4;--sp:-120" aria-hidden="true"><img src="assets/img/tall-hero-bench3.webp" alt="" /></div>
+    <div class="room-layer z-[2]" data-depth style="--d:-4;--sp:-140" aria-hidden="true"><img src="assets/img/tall-hero-rocker2.webp" alt="" /></div>
+    <div class="room-layer z-[2]" data-depth style="--d:-4;--sp:-165" aria-hidden="true"><img src="assets/img/tall-hero-table2.webp" alt="" /></div>
+    <div class="room-layer z-[2]" data-depth style="--d:-4;--sp:-215"><img src="assets/img/tall-hero-chair2.webp" alt="Atlas Lounge: cedar armchair with a hand-woven doum palm seat, in a sage plaster living room" /></div>
     <div class="room-scrim-top" aria-hidden="true"></div>
     <div class="room-scrim-soft" aria-hidden="true"></div>
     <div class="room-dim" aria-hidden="true"></div>

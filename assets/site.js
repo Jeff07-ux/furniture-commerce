@@ -37,25 +37,28 @@
     }),
   };
 
-  // nav: one centred capsule, fixed on every page. Frosted over the hero, paper once the hero has scrolled under it.
+  // nav: a full-width line. Logo, a hairline across, cart and menu. Light over the hero, ink on paper after it.
   const LINKS = [['catalog.html', 'Catalog'], ['custom.html', 'Individual order'], ['portfolio.html', 'Portfolio'], ['delivery.html', 'Payment &amp; Delivery']];
   const here = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   const cur = (h) => (h === here || (here === 'product.html' && h === 'catalog.html') ? ' aria-current="page"' : '');
-  const logo = '<a href="index.html" class="text-[26px] font-semibold tracking-[-0.06em]" aria-label="dooum home">dooum</a>';
-  const panel = (cls) => `<div id="mnav" hidden class="${cls}">${LINKS.map(([h, l]) => `<a class="block rounded-xl px-4 py-3 hover:bg-ink/5" href="${h}"${cur(h)}>${l}</a>`).join('')}</div>`;
-  const menuBtn = (cls) => `<button type="button" data-menu-btn class="${cls}" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><i class="ph ph-list text-[22px]" aria-hidden="true"></i></button>`;
-  const bag = `<a href="cart.html" class="nav-bag relative grid h-10 w-10 place-items-center rounded-full transition-transform hover:-translate-y-0.5" aria-label="Cart">
-        <i class="ph ph-shopping-bag-open text-[20px]" aria-hidden="true"></i>
-        <span class="nav-badge absolute -right-1 -top-1 grid h-[18px] min-w-[18px] place-items-center rounded-full px-1 text-[10.5px] font-semibold" hidden>0</span></a>`;
-  const ulinks = (cls) => `<ul class="${cls}">${LINKS.map(([h, l]) => `<li><a class="ulink" href="${h}"${cur(h)}>${l}</a></li>`).join('')}</ul>`;
+  const logo = '<a href="index.html" class="nav-logo text-[30px] font-light leading-none tracking-[-0.06em]" aria-label="dooum home">dooum</a>';
+  const bag = `<a href="cart.html" class="nav-bag inline-flex items-center gap-2 text-[15px]" aria-label="Cart"><span class="ulink">Cart</span><span class="nav-badge tabular-nums" hidden>0</span></a>`;
+  const menuBtn = `<button type="button" data-menu-btn class="nav-menu inline-flex items-center gap-2.5 text-[15px]" aria-expanded="false" aria-controls="mnav"><span data-menu-label>Menu</span><span class="nav-dot" aria-hidden="true"></span></button>`;
+  const panel = `<div id="mnav" hidden class="nav-panel">
+      <div class="mx-auto grid max-w-[1440px] gap-12 px-5 pb-12 pt-28 sm:px-8 md:grid-cols-[1fr_auto] md:items-end lg:px-12 lg:pb-16">
+        <ul>${LINKS.map(([h, l], i) => `<li style="--i:${i}"><a class="nav-big" href="${h}"${cur(h)}>${l}</a></li>`).join('')}</ul>
+        <div class="space-y-2 text-[14.5px] text-paper/60"><p><a class="ulink" href="cart.html">Your cart</a></p><p><a class="ulink" href="delivery.html#contact">Write to us</a></p><p>Workshop in Marrakech</p></div>
+      </div>
+    </div>`;
 
   const nav = () => `
-  <div class="site-nav fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-5" data-site-nav>
-    <nav class="nav-cap relative mx-auto flex h-14 w-full max-w-[860px] items-center justify-between rounded-full pl-6 pr-2" aria-label="Main">
+  <div class="site-nav fixed inset-x-0 top-0 z-40" data-site-nav>
+    ${panel}
+    <nav class="nav-bar relative z-[1] mx-auto flex h-[76px] max-w-[1440px] items-center gap-5 px-5 sm:gap-8 sm:px-8 lg:px-12" aria-label="Main">
       ${logo}
-      ${ulinks('hidden items-center gap-8 text-[14.5px] md:flex')}
-      <div class="flex items-center gap-1">${bag}${menuBtn('grid h-10 w-10 place-items-center rounded-full md:hidden')}</div>
-      ${panel('nav-panel absolute inset-x-0 top-[64px] rounded-[24px] p-2 md:hidden')}
+      <span class="nav-rule h-px flex-1" aria-hidden="true"></span>
+      ${bag}
+      ${menuBtn}
     </nav>
   </div>`;
 
@@ -184,18 +187,21 @@
   if (sn && hero) new IntersectionObserver(([e]) => sn.classList.toggle('is-solid', !e.isIntersecting), { rootMargin: '-72px 0px 0px 0px' }).observe(hero);
   else sn?.classList.add('is-solid');
 
-  // mobile menu
+  // menu: full-width panel drops from the top; the button reads Close while it is open
   const mb = document.querySelector('[data-menu-btn]');
   const mn = document.getElementById('mnav');
-  mb?.addEventListener('click', () => {
-    const open = mb.getAttribute('aria-expanded') === 'true';
-    mb.setAttribute('aria-expanded', String(!open));
-    mn.hidden = open;
-  });
-  const closeMenu = () => { if (!mn || mn.hidden) return; mn.hidden = true; mb.setAttribute('aria-expanded', 'false'); };
+  const setMenu = (open) => {
+    mb.setAttribute('aria-expanded', String(open));
+    mb.querySelector('[data-menu-label]').textContent = open ? 'Close' : 'Menu';
+    mn.hidden = !open;
+    sn.classList.toggle('is-open', open);
+    open ? window.arzLenis?.stop() : window.arzLenis?.start();
+  };
+  mb?.addEventListener('click', () => setMenu(mb.getAttribute('aria-expanded') !== 'true'));
+  const closeMenu = () => { if (mn && !mn.hidden) setMenu(false); };
   mn?.addEventListener('click', (e) => { if (e.target.closest('a')) closeMenu(); });
-  addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeMenu(); mb?.focus(); } });
-  document.addEventListener('click', (e) => { if (!e.target.closest('[data-site-nav],#mnav')) closeMenu(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && mn && !mn.hidden) { closeMenu(); mb.focus(); } });
+  document.addEventListener('click', (e) => { if (!e.target.closest('[data-site-nav]')) closeMenu(); });
 
   // split [data-letters] into masked letters for the load-in rise
   document.querySelectorAll('[data-letters]').forEach((el) => {
