@@ -10,10 +10,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="assets/tw.js"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.css" />
   <link rel="stylesheet" href="assets/site.css" />
+  <!-- utilities last, as the Tailwind CDN did: they override site.css -->
+  <link rel="stylesheet" href="assets/tw.css" />
 </head>
 <body class="bg-paper text-ink antialiased" data-page="delivery">
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-20 focus:z-50 focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-paper">Skip to content</a>
