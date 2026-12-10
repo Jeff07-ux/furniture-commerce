@@ -98,8 +98,7 @@ body { font-family: Outfit, ui-sans-serif, system-ui, sans-serif; font-feature-s
 .room-scrim-top { top: 0; height: 180px; background: linear-gradient(180deg, rgba(24, 26, 20, .55) 0%, rgba(24, 26, 20, .22) 55%, rgba(24, 26, 20, 0) 100%); }
 
 /* hero copy: name in the plaster's own tone, as if pressed into the wall */
-/* plaster tone without mix-blend-mode: blending against six moving layers repainted the whole hero every frame */
-.wordmark.plaster { color: rgba(66, 72, 58, .55); }
+.wordmark.plaster { color: rgba(74, 80, 64, .5); mix-blend-mode: multiply; }
 .room-scrim-soft { position: absolute; inset-inline: 0; bottom: 0; height: 34%; z-index: 2; pointer-events: none;
   background: linear-gradient(0deg, rgba(58, 36, 20, .62) 0%, rgba(58, 36, 20, .22) 55%, rgba(58, 36, 20, 0) 100%); }
 
