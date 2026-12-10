@@ -1,4 +1,4 @@
-// arz&dar inner pages: catalog filters, product detail, cart, order and contact forms.
+// dooum inner pages: catalog filters, product detail, cart, order and contact forms.
 // Runs after site.js, which renders the nav, footer and quick view and exposes window.ARZ.
 (() => {
   const { PRODUCTS, FINISHES, card, cart, observe } = window.ARZ;
@@ -35,7 +35,7 @@
   // ---------- product: one template, filled from ?p= ----------
   if (page === 'product') {
     const p = bySlug(new URLSearchParams(location.search).get('p')) || PRODUCTS[0];
-    document.title = `${p.name} | arz&dar`;
+    document.title = `${p.name} | dooum`;
     const root = $('[data-pdp]');
     root.dataset.product = p.name;
     $('[data-p-name]').textContent = p.name;

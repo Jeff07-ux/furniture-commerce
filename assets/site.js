@@ -21,7 +21,7 @@
   const FINISHES = [['Natural cedar', '#B07A4E'], ['Smoked cedar', '#6E4426'], ['Black oil', '#2A2622']];
 
   // cart: kept in localStorage so every page shares it
-  const CART_KEY = 'arz-cart';
+  const CART_KEY = 'dooum-cart';
   const cart = {
     get: () => { try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch { return []; } },
     set: (items) => { localStorage.setItem(CART_KEY, JSON.stringify(items)); cart.sync(); },
@@ -41,7 +41,7 @@
   const LINKS = [['catalog.html', 'Catalog'], ['custom.html', 'Individual order'], ['portfolio.html', 'Portfolio'], ['delivery.html', 'Payment &amp; Delivery']];
   const here = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   const cur = (h) => (h === here || (here === 'product.html' && h === 'catalog.html') ? ' aria-current="page"' : '');
-  const logo = '<a href="index.html" class="text-[26px] font-semibold tracking-[-0.06em]" aria-label="arz&amp;dar home">a&amp;d</a>';
+  const logo = '<a href="index.html" class="text-[26px] font-semibold tracking-[-0.06em]" aria-label="dooum home">dooum</a>';
   const panel = (cls) => `<div id="mnav" hidden class="${cls}">${LINKS.map(([h, l]) => `<a class="block rounded-xl px-4 py-3 hover:bg-ink/5" href="${h}"${cur(h)}>${l}</a>`).join('')}</div>`;
   const menuBtn = (cls) => `<button type="button" data-menu-btn class="${cls}" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><i class="ph ph-list text-[22px]" aria-hidden="true"></i></button>`;
   const bag = `<a href="cart.html" class="nav-bag relative grid h-10 w-10 place-items-center rounded-full transition-transform hover:-translate-y-0.5" aria-label="Cart">
@@ -128,7 +128,7 @@
   <footer id="footer" class="mx-auto max-w-[1440px] px-5 pb-10 pt-20 sm:px-8 lg:px-12">
     <div class="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
       <div>
-        <p class="text-[44px] font-medium leading-none tracking-[-0.06em]">arz&amp;dar</p>
+        <p class="text-[44px] font-medium leading-none tracking-[-0.06em]">dooum</p>
         <p class="mt-4 max-w-[300px] text-[14.5px] leading-relaxed text-mute">Furniture workshop in Marrakech. Cedar, walnut and thuya, made to order and delivered by the people who built it.</p>
       </div>
       <div class="text-[14.5px]"><p class="font-medium">Shop</p><ul class="mt-4 space-y-2.5 text-mute"><li><a class="ulink" href="catalog.html">Catalog</a></li><li><a class="ulink" href="cart.html">Your cart</a></li><li><a class="ulink" href="custom.html">Individual order</a></li><li><a class="ulink" href="portfolio.html">Portfolio</a></li></ul></div>
@@ -142,9 +142,9 @@
         <p data-news-msg class="mt-2 min-h-5 text-[13px] text-mute" aria-live="polite"></p>
       </form>
     </div>
-    <div class="mt-20 overflow-hidden pb-[1.2vw]" aria-hidden="true"><div><p data-fit data-footword class="wordmark text-ink">arz&amp;dar</p></div></div>
+    <div class="mt-20 overflow-hidden pb-[1.2vw]" aria-hidden="true"><div><p data-fit data-footword class="wordmark text-ink">dooum</p></div></div>
     <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-ink/10 pt-6 text-[12.5px] text-mute">
-      <p>&copy; 2026 arz&amp;dar workshop</p>
+      <p>&copy; 2026 dooum workshop</p>
       <p>Handmade in Marrakech.</p>
     </div>
   </footer>

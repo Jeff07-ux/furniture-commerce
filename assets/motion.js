@@ -1,4 +1,4 @@
-// arz&dar motion layer. Loaded after site.js. Needs gsap, ScrollTrigger, SplitText, Lenis (CDN).
+// dooum motion layer. Loaded after site.js. Needs gsap, ScrollTrigger, SplitText, Lenis (CDN).
 // Every effect here has a reason: hero exit = depth story, headings = reading order,
 // image parallax = depth, footer word = closing signature, fly-to-cart = feedback.
 (() => {
